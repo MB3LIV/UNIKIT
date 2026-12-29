@@ -1,0 +1,98 @@
+/* Page layout for the two department demos. All colours come from the theme. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  --_edge: max(1.25rem, (100% - 67rem) / 2);
+  position: relative;
+  margin: 0;
+  background: #c9cdd1 url("img/bg-campus.webp") center 1.75rem / cover no-repeat;
+  color: var(--uni-color-text);
+  font-family: var(--uni-font-family);
+  line-height: 1.6;
+}
+
+h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 400; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2rem); line-height: 1.2; }
+:focus-visible { outline: 3px solid var(--uni-color-focus); outline-offset: 3px; }
+
+.eyebrow { font: 700 0.75rem/1.5 "DM Sans", sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.skip-link { position: fixed; z-index: 20; top: 0.5rem; left: 0.5rem; padding: 0.75rem 1rem; background: #172639; color: #fff; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+.demo-bar { background: #172639; color: #fff; font-size: 0.8125rem; font-weight: 700; }
+.demo-bar > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; width: min(100% - 2.5rem, 70rem); margin-inline: auto; padding-block: 0.3125rem; }
+.demo-bar a { color: inherit; text-decoration: none; }
+.demo-bar a:hover { text-decoration: underline; }
+.demo-bar a:focus-visible { outline-color: #fff; outline-offset: 1px; }
+
+/* The masthead lets the photograph show through, so its text is white. */
+uni-header {
+  --uni-header-background: rgb(38 52 66 / 62%);
+  --uni-header-text: #fff;
+  --uni-header-accent: #fff;
+}
+
+.demo-hero {
+  background: linear-gradient(135deg, var(--uni-color-primary), color-mix(in srgb, var(--uni-color-primary) 84%, #172639));
+  color: #fff;
+}
+.demo-hero > div { padding: 5.5rem var(--_edge) 5.375rem; }
+.demo-hero h1 { max-width: 44rem; margin-block: 1rem; font-size: clamp(2.125rem, 1.3rem + 2.6vw, 2.95rem); line-height: 1.05; }
+.demo-hero p:not(.eyebrow) { max-width: 42rem; font-size: 1.0625rem; font-weight: 700; }
+.demo-hero :focus-visible { outline-color: #fff; }
+.hero-button {
+  display: inline-block;
+  margin-top: 0.875rem;
+  padding: 0.6875rem 1.125rem;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--uni-color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-button:hover { text-decoration: underline; }
+
+.demo-panel {
+  width: min(100% - 1.5rem, 70rem);
+  margin: 2.625rem auto 4.25rem;
+  padding: 2.75rem 2.5rem 5.5rem;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 1.25rem;
+  background: rgb(248 248 247 / 86%);
+  backdrop-filter: blur(24px);
+}
+.demo-panel section { margin-top: 4.375rem; }
+.demo-panel section + section { margin-top: 4rem; }
+.demo-panel .eyebrow { color: var(--uni-color-primary); }
+.demo-panel h2 { margin-top: 0.75rem; }
+.heading-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 1rem; }
+
+.text-button { min-height: 2rem; padding: 0; border: 0; background: none; color: var(--uni-color-primary); font: 700 1rem/1.5 var(--uni-font-family); cursor: pointer; }
+.text-button:hover { text-decoration: underline; }
+
+.demo-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.125rem; margin-top: 1.375rem; }
+.demo-cards course-card { --uni-card-accent: 3px; --uni-card-radius: 0; }
+.demo-cards course-card::part(eyebrow) { font-family: "DM Sans", sans-serif; }
+.demo-panel data-table { margin-top: 1.5rem; }
+
+uni-modal p { margin-bottom: 1rem; }
+
+.demo-footer { background: #172639; color: #fff; font-size: 0.8125rem; font-weight: 700; }
+.demo-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.6875rem var(--_edge); }
+
+/* The page design ends with a strip of the photograph. */
+body::after { content: ""; display: block; height: clamp(4rem, 12vw, 11rem); }
+
+@media (max-width: 56rem) {
+  .demo-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+}
+@media (max-width: 40rem) {
+  .demo-hero > div { padding-block: 3.5rem; }
+  .demo-panel { padding: 1.25rem 1rem 2.5rem; }
+  .demo-panel section, .demo-panel section + section { margin-top: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

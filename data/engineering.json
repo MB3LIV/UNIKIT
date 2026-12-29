@@ -1,0 +1,43 @@
+{
+  "columns": ["Code", "Title", "Credits", "Department", "Semester"],
+  "rows": [
+    ["MEE 305", "Fluid Mechanics", 3, "Mechanical", "First"],
+    ["EEE 311", "Circuit Theory", 2, "Electrical", "First"],
+    ["CVE 303", "Structural Analysis", 2, "Civil", "Second"],
+    ["MEE 307", "Thermodynamics", 3, "Mechanical", "Second"],
+    ["EEE 315", "Digital Electronics", 3, "Electrical", "Second"],
+    ["CVE 309", "Soil Mechanics", 2, "Civil", "First"]
+  ],
+  "details": {
+    "MEE 305": {
+      "overview": "How liquids and gases behave at rest and in motion, with laboratory work on pipes and pumps.",
+      "schedule": "First semester: 3 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "EEE 311": {
+      "overview": "Methods for analysing direct and alternating current circuits, tested on the bench.",
+      "schedule": "First semester: 2 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "CVE 303": {
+      "overview": "How beams, trusses and frames carry loads, and how to check that they are safe.",
+      "schedule": "Second semester: 2 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "MEE 307": {
+      "overview": "Energy, heat and work, applied to engines and refrigeration.",
+      "schedule": "Second semester: 3 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "EEE 315": {
+      "overview": "Logic gates, sequential circuits and simple microcontroller projects.",
+      "schedule": "Second semester: 3 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "CVE 309": {
+      "overview": "Properties of soil and what they mean for foundations.",
+      "schedule": "First semester: 2 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    }
+  }
+}

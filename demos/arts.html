@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty of Arts &amp; Humanities | UniKit theme demo</title>
+  <meta name="description" content="A sample department page built with UniKit components and the Arts theme.">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+  <script src="../assets/file-check.js"></script>
+  <script type="module" src="../assets/demo.js"></script>
+</head>
+<body class="theme-arts" data-courses="../data/arts.json">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="demo-bar" aria-label="Theme demo">
+    <div>
+      <a href="../theming.html#demos"><span aria-hidden="true">←</span> Back to UniKit</a>
+      <span>Theme demo · Arts</span>
+    </div>
+  </nav>
+
+  <uni-header institution="Bowen University" heading="Faculty of Arts &amp; Humanities" logo="A" home="#top" menu-for="faculty-nav" id="top">
+    <button type="button" slot="actions" data-modal-open="portal">Student portal</button>
+  </uni-header>
+
+  <!-- Research and People open dialogs: demo.js handles the nav-select event. -->
+  <uni-nav id="faculty-nav" variant="bar" collapsible label="Faculty of Arts &amp; Humanities">
+    <a href="#top" aria-current="page">Home</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#courses">Courses</a>
+    <a href="#research">Research</a>
+    <a href="#people">People</a>
+  </uni-nav>
+
+  <main id="main">
+    <section class="demo-hero">
+      <div>
+        <p class="eyebrow">Welcome to the faculty</p>
+        <h1>Ideas, stories and culture shape our world.</h1>
+        <p>Explore language, history and creativity in a community of thoughtful scholars.</p>
+        <a class="hero-button" href="#programmes">Explore programmes <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="demo-panel">
+      <uni-alert type="info" variant="bar" heading="Public lecture this Thursday">Join us for an evening with celebrated writers.</uni-alert>
+
+      <section aria-labelledby="courses">
+        <p class="eyebrow">Study with us</p>
+        <div class="heading-row">
+          <h2 id="courses">Featured courses</h2>
+          <button type="button" class="text-button" data-modal-open="all-courses">View all courses <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="demo-cards">
+        <course-card code="ENG 307" title="Modern African Poetry" credits="3" action="View details"></course-card>
+        <course-card code="ENG 315" title="Literary Theory" credits="2" action="View details"></course-card>
+        <course-card code="ENG 321" title="Creative Writing" credits="2" action="View details"></course-card>
+        </div>
+      </section>
+
+      <section aria-labelledby="programmes">
+        <p class="eyebrow">At a glance</p>
+        <h2 id="programmes">Programme information</h2>
+        <data-table sortable>
+          <table>
+            <tr><th>Programme</th><th>Duration</th><th>Degree</th><th>Spaces</th></tr>
+            <tr><td>English</td><td>4 years</td><td>B.A.</td><td>45</td></tr>
+            <tr><td>History</td><td>4 years</td><td>B.A.</td><td>40</td></tr>
+          </table>
+        </data-table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="demo-footer">
+    <div>
+      <span>Bowen University · Faculty of Arts &amp; Humanities</span>
+      <span>Built with UniKit components</span>
+    </div>
+  </footer>
+
+  <uni-modal id="course-details" heading="Course details">
+    <uni-tabs label="Course details">
+      <div data-tab="Overview" data-field="overview"></div>
+      <div data-tab="Schedule" data-field="schedule"></div>
+      <div data-tab="Assessment" data-field="assessment"></div>
+    </uni-tabs>
+    <button type="button" slot="actions" data-modal-close>Done</button>
+  </uni-modal>
+
+  <uni-modal id="all-courses" heading="All courses">
+    <data-table sortable src="../data/arts.json"></data-table>
+    <button type="button" slot="actions" data-modal-close>Done</button>
+  </uni-modal>
+
+  <uni-modal id="research" heading="Research themes">
+    <uni-accordion>
+      <div data-heading="Oral traditions" data-open>Recording and preserving stories across generations.</div>
+      <div data-heading="African literature">New readings of modern poetry, drama and fiction.</div>
+      <div data-heading="Local history">Community archives and the people behind them.</div>
+    </uni-accordion>
+    <button type="button" slot="actions" data-modal-close>Done</button>
+  </uni-modal>
+
+  <uni-modal id="people" heading="People and offices">
+    <data-table>
+      <table>
+        <tr><th>Office</th><th>Room</th><th>Open</th></tr>
+        <tr><td>Dean’s office</td><td>A101</td><td>9 am to 4 pm</td></tr>
+        <tr><td>Faculty officer</td><td>A104</td><td>9 am to 3 pm</td></tr>
+        <tr><td>Student adviser</td><td>B210</td><td>10 am to 2 pm</td></tr>
+      </table>
+    </data-table>
+    <button type="button" slot="actions" data-modal-close>Done</button>
+  </uni-modal>
+
+  <uni-modal id="portal" heading="Student portal">
+    <p>This is a sample page, so there is no portal to sign in to.</p>
+    <uni-accordion>
+      <div data-heading="What would open here?">The university’s own sign-in page.</div>
+      <div data-heading="Why a dialog?">It keeps you on the page while you decide what to do next.</div>
+    </uni-accordion>
+    <button type="button" slot="actions" data-modal-close>Close</button>
+  </uni-modal>
+</body>
+</html>

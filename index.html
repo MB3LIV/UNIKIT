@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniKit: web components for universities</title>
+  <meta name="description" content="Eight accessible, themeable web components for university department pages. One stylesheet, one script, no build step.">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/bg-hero.webp" as="image">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/file-check.js"></script>
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="components.html">Components</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="theming.html">Theming</a>
+        <a href="theming.html#demos">Demos</a>
+        <a class="button small" href="getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Web components for universities</p>
+          <h1>Build department websites in minutes, not weeks</h1>
+          <p class="lead">Eight accessible, themeable components that work in any HTML page—with one stylesheet and one script.</p>
+          <div class="button-row">
+            <a class="button" href="getting-started.html">Get started <span aria-hidden="true">→</span></a>
+            <a class="button outline" href="components.html">View components</a>
+          </div>
+        </div>
+        <!-- These are real UniKit components, arranged with CSS. -->
+        <div class="showcase">
+          <course-card heading-level="2" code="SEN 313" title="Internet Programming" credits="3" href="components/course-card.html"></course-card>
+          <div class="showcase-tabs">
+            <uni-tabs label="Internet Programming">
+              <div data-tab="Overview">A practical introduction to modern web standards.</div>
+              <div data-tab="Schedule">Two lectures and one practical every week.</div>
+              <div data-tab="Lecturer">Taught by the SEN 313 course team.</div>
+            </uni-tabs>
+          </div>
+          <uni-alert type="success" heading="Registration saved"><span>Your changes are up to date.</span></uni-alert>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Key facts">
+      <ul class="wrap">
+        <li>8 components</li>
+        <li>No build step</li>
+        <li>Keyboard accessible</li>
+        <li>Works in any HTML page</li>
+      </ul>
+    </section>
+
+    <section class="kit" aria-labelledby="kit-title">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The complete kit</p>
+            <h2 id="kit-title">Everything a department page needs</h2>
+          </div>
+          <p>Simple enough for a first page. Robust enough for the whole faculty.</p>
+        </div>
+        <ul class="component-grid">
+          <li>
+            <article class="component-card">
+              <div class="preview is-header" aria-hidden="true"><div class="row"><span class="row"><span class="badge">B</span><b>School of Computing</b></span><span>Menu</span></div></div>
+              <h3><a href="components/uni-header.html"><code>&lt;uni-header&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>A clear, consistent masthead that gives every department page a dependable starting point.</p>
+            </article>
+          </li>
+          <li>
+            <article class="component-card">
+              <div class="preview is-nav" aria-hidden="true"><div class="links"><b>Overview</b><span>Courses</span><span>People</span></div></div>
+              <h3><a href="components/uni-nav.html"><code>&lt;uni-nav&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>A compact navigation bar that clearly identifies a visitor’s current location.</p>
+            </article>
+          </li>
+          <li>
+            <article class="component-card">
+              <div class="preview is-card" aria-hidden="true"><b class="teal">SEN 313</b><b>Internet Programming</b><span class="teal">3 credits →</span></div>
+              <h3><a href="components/course-card.html"><code>&lt;course-card&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>A friendly, scannable course summary with one generous click target.</p>
+            </article>
+          </li>
+          <li>
+            <article class="component-card">
+              <div class="preview is-alert" aria-hidden="true"><b>ⓘ&nbsp; Applications close Friday</b></div>
+              <h3><a href="components/uni-alert.html"><code>&lt;uni-alert&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>Important contextual messages that use icons and words—not colour alone.</p>
+            </article>
+          </li>
+          <li>
+            <article class="component-card">
+              <div class="preview is-table" aria-hidden="true"><div class="row rule"><b>Course</b><b>Credits</b></div><div class="row rule"><span>SEN 313</span><span>3</span></div><div class="row rule"><span>SEN 316</span><span>2</span></div></div>
+              <h3><a href="components/data-table.html"><code>&lt;data-table&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>Readable tabular data with optional, keyboard-friendly column sorting.</p>
+            </article>
+          </li>
+          <li>
+            <article class="component-card">
+              <div class="preview is-tabs" aria-hidden="true"><div class="links"><b>Overview</b><span>Requirements</span></div><span>Learn the essentials.</span></div>
+              <h3><a href="components/uni-tabs.html"><code>&lt;uni-tabs&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>Organises related content into a compact, arrow-key navigable interface.</p>
+            </article>
+          </li>
+          <li>
+            <article class="component-card">
+              <div class="preview is-modal" aria-hidden="true"><div><b class="row">Confirm choice <i>×</i></b><span>You can change this later.</span></div></div>
+              <h3><a href="components/uni-modal.html"><code>&lt;uni-modal&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>A focused dialog for important decisions without losing page context.</p>
+            </article>
+          </li>
+          <li>
+            <article class="component-card">
+              <div class="preview" aria-hidden="true"><b class="row rule tall">Entry requirements <i>⌄</i></b><b class="row rule tall">How to apply <i>›</i></b></div>
+              <h3><a href="components/uni-accordion.html"><code>&lt;uni-accordion&gt;</code><span aria-hidden="true">→</span></a></h3>
+              <p>Progressively reveals supporting content while keeping long pages easy to scan.</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap identity" aria-labelledby="identity-title">
+      <div class="text">
+        <p class="eyebrow">Your identity, built in</p>
+        <h2 id="identity-title">One component.<br>Every department.</h2>
+        <p>Override a few design tokens and UniKit fits right in—without changing component code.</p>
+        <a class="arrow-link" href="theming.html">Explore theming <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="theme-stage">
+        <course-card class="theme-engineering" variant="button" department="Engineering" code="MEE 305" title="Fluid Mechanics" credits="3" href="demos/engineering.html"></course-card>
+        <course-card class="theme-arts" variant="button" department="Humanities" code="ENG 307" title="Modern African Poetry" credits="3" href="demos/arts.html"></course-card>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">From blank page to useful page</h2>
+          </div>
+          <p>No package manager. No framework. No new workflow.</p>
+        </div>
+        <div class="how-grid">
+          <ol>
+            <li><h3>Link the files</h3><p>Add the stylesheet and module script.</p></li>
+            <li><h3>Write familiar HTML</h3><p>Use clear, memorable custom tags.</p></li>
+            <li><h3>Make it yours</h3><p>Adjust a few CSS design tokens.</p></li>
+          </ol>
+          <div class="code">
+            <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+            <pre tabindex="0" role="region" aria-label="Complete example"><code>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;script type="module" src="unikit.js"&gt;&lt;/script&gt;
+
+&lt;course-card
+  code="SEN 313"
+  title="Internet Programming"
+  credits="3"&gt;
+&lt;/course-card&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="assurance" aria-labelledby="access-title">
+      <div class="wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+        <div>
+          <p class="eyebrow">Accessibility comes standard</p>
+          <h2 id="access-title">Good for every visitor, from the first tab.</h2>
+        </div>
+        <ul>
+          <li>Complete keyboard patterns</li>
+          <li>Visible, consistent focus</li>
+          <li>Usable at 360px and 200% zoom</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="getting-started.html">Getting started</a></li>
+            <li><a href="theming.html">Theming</a></li>
+            <li><a href="style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="demos/engineering.html">Engineering demo</a></li>
+            <li><a href="demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>

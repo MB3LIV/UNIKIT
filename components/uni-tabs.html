@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uni-tabs | UniKit</title>
+  <meta name="description" content="How to use the UniKit uni-tabs component: live example, attributes, events and keyboard support.">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/file-check.js"></script>
+  <script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="../components.html" aria-current="true">Components</a>
+        <a href="../getting-started.html">Getting started</a>
+        <a href="../theming.html">Theming</a>
+        <a href="../theming.html#demos">Demos</a>
+        <a class="button small" href="../getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page academic">
+      <div class="page-hero">
+        <p class="eyebrow">Component</p>
+        <h1><code>&lt;uni-tabs&gt;</code></h1>
+        <p>Organises related content into a compact, arrow-key navigable interface.</p>
+      </div>
+      <div class="panel reference">
+        <p class="breadcrumb"><a href="../components.html">Components</a> / uni-tabs</p>
+        <section aria-labelledby="live">
+          <h2 id="live">Live example</h2>
+          <div class="example" id="example" data-stay>
+            <uni-tabs label="Internet Programming">
+              <div data-tab="Overview">Learn the essentials of the modern web.</div>
+              <div data-tab="Requirements">You need a basic knowledge of programming.</div>
+              <div data-tab="Assessment">One group project and a final examination.</div>
+            </uni-tabs>
+          </div>
+          <output class="event-log" for="example" data-events="tab-change">Use the example to see its events here.</output>
+        </section>
+        <section aria-labelledby="usage">
+          <h2 id="usage">Usage</h2>
+          <p>Only the active tab is in the Tab order, following the WAI-ARIA tabs pattern.</p>
+          <div class="code">
+            <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+            <pre tabindex="0" role="region" aria-label="Usage code"><code>&lt;uni-tabs label="Internet Programming"&gt;
+  &lt;div data-tab="Overview"&gt;Learn the essentials of the modern web.&lt;/div&gt;
+  &lt;div data-tab="Requirements"&gt;You need a basic knowledge of programming.&lt;/div&gt;
+  &lt;div data-tab="Assessment"&gt;One group project and a final examination.&lt;/div&gt;
+&lt;/uni-tabs&gt;</code></pre>
+          </div>
+        </section>
+        <section aria-labelledby="attributes">
+          <h2 id="attributes">Attributes</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Attributes table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>label</code></td><td>text</td><td>Name of the tab list for screen readers.</td></tr>
+                <tr><td><code>selected</code></td><td>number</td><td>Index of the open tab, starting at 0.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="content">
+          <h2 id="content">Content</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Content table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Slot</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-tab children</code></td><td>Each child with <code>data-tab</code> becomes a panel. The value is the tab’s label.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="events">
+          <h2 id="events">Events</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Events table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When it fires</th></tr></thead>
+              <tbody>
+                <tr><td><code>tab-change</code></td><td><code>{ index, label }</code></td><td>The visitor changes tab.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="keyboard">
+          <h2 id="keyboard">Keyboard</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Keyboard table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+              <tbody>
+                <tr><td>← →</td><td>Opens the previous or next tab, wrapping at the ends.</td></tr>
+                <tr><td>Home / End</td><td>Opens the first or last tab.</td></tr>
+                <tr><td>Tab</td><td>Leaves the tab list and enters the panel.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <nav class="pager" aria-label="Components">
+          <a class="arrow-link" href="data-table.html"><span aria-hidden="true">←</span> data-table</a>
+          <a class="arrow-link" href="uni-modal.html">uni-modal <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="../components.html">Components</a></li>
+            <li><a href="../getting-started.html">Getting started</a></li>
+            <li><a href="../theming.html">Theming</a></li>
+            <li><a href="../style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="../demos/engineering.html">Engineering demo</a></li>
+            <li><a href="../demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>

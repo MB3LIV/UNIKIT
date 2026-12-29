@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theming | UniKit</title>
+  <meta name="description" content="Theme all eight UniKit components by overriding a small set of CSS custom properties.">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/file-check.js"></script>
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="components.html">Components</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="theming.html" aria-current="page">Theming</a>
+        <a href="theming.html#demos">Demos</a>
+        <a class="button small" href="getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page campus">
+      <div class="page-hero">
+        <p class="eyebrow">Design tokens</p>
+        <h1>Make UniKit feel like your university</h1>
+        <p>A small set of CSS custom properties controls colour, typography and spacing across all eight components.</p>
+      </div>
+      <div class="panel">
+        <section aria-labelledby="tokens-title">
+          <div class="section-head">
+            <h2 id="tokens-title">Tokens are your theme API</h2>
+            <p>Override them once on the page or scope them to a department container.</p>
+          </div>
+          <div class="token-group">
+            <h3>Colour</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Colour tokens">
+              <table class="doc-table">
+                <thead><tr><th scope="col">Token</th><th scope="col">Default</th><th scope="col">Use</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--uni-color-primary</code></td><td><code>#0F6B63</code></td><td>Buttons, links and active states</td></tr>
+                  <tr><td><code>--uni-color-surface</code></td><td><code>#FFFFFF</code></td><td>Component surfaces</td></tr>
+                  <tr><td><code>--uni-color-text</code></td><td><code>#203040</code></td><td>Primary text</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="token-group">
+            <h3>Typography</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Typography tokens">
+              <table class="doc-table">
+                <thead><tr><th scope="col">Token</th><th scope="col">Default</th><th scope="col">Use</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--uni-font-family</code></td><td><code>DM Sans</code></td><td>Interface typeface</td></tr>
+                  <tr><td><code>--uni-font-size</code></td><td><code>1rem</code></td><td>Base type size</td></tr>
+                  <tr><td><code>--uni-line-height</code></td><td><code>1.6</code></td><td>Base line height</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="token-group">
+            <h3>Spacing</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Spacing tokens">
+              <table class="doc-table">
+                <thead><tr><th scope="col">Token</th><th scope="col">Default</th><th scope="col">Use</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--uni-space-2</code></td><td><code>0.5rem</code></td><td>Compact gaps</td></tr>
+                  <tr><td><code>--uni-space-4</code></td><td><code>1rem</code></td><td>Default inner space</td></tr>
+                  <tr><td><code>--uni-radius</code></td><td><code>0.75rem</code></td><td>Component corner radius</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="rule-top" aria-labelledby="before-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Same markup, new mood</p>
+              <h2 id="before-title">Before and after</h2>
+            </div>
+            <p>Change the look by overriding design tokens, with no component code to edit.</p>
+          </div>
+          <div class="theme-stage wide">
+            <div>
+              <p class="stage-label">UniKit default</p>
+              <course-card variant="button" department="Computing" code="SEN 313" title="Internet Programming" credits="3" href="components/course-card.html"></course-card>
+            </div>
+            <div>
+              <p class="stage-label">Tokens overridden</p>
+              <course-card class="theme-arts" variant="button" department="Humanities" code="ENG 307" title="Modern African Poetry" credits="3" href="demos/arts.html"></course-card>
+            </div>
+          </div>
+        </section>
+
+        <div class="callout" id="demos">
+          <div>
+            <p class="eyebrow">See themes in context</p>
+            <p>One page structure, two distinct identities.</p>
+          </div>
+          <div class="button-row">
+            <a class="button" href="demos/engineering.html">Engineering demo</a>
+            <a class="button outline" href="demos/arts.html">Arts demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="getting-started.html">Getting started</a></li>
+            <li><a href="theming.html">Theming</a></li>
+            <li><a href="style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="demos/engineering.html">Engineering demo</a></li>
+            <li><a href="demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>
