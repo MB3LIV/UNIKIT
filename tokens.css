@@ -1,0 +1,72 @@
+/*
+ * UniKit design tokens
+ * --------------------
+ * Every component reads its look from these CSS custom properties. Custom
+ * properties inherit through the Shadow DOM boundary, so a department themes
+ * all eight components by overriding a few of them, on the whole page (:root)
+ * or on one container (for example .theme-arts).
+ */
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("assets/fonts/dm-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Colour */
+  --uni-color-primary: #0f6b63;
+  --uni-color-on-primary: #ffffff;
+  --uni-color-surface: #ffffff;
+  --uni-color-background: #fbf7f0;
+  --uni-color-text: #203040;
+  --uni-color-muted: #5a6675;
+  --uni-color-accent: #b35c00;
+  --uni-color-border: #d5dcdc;
+  --uni-color-focus: #b35c00;
+
+  /* Typography */
+  --uni-font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --uni-font-mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --uni-font-size: 1rem;
+  --uni-line-height: 1.6;
+
+  /* Spacing */
+  --uni-space-1: 0.25rem;
+  --uni-space-2: 0.5rem;
+  --uni-space-3: 0.75rem;
+  --uni-space-4: 1rem;
+  --uni-space-6: 1.5rem;
+  --uni-space-8: 2rem;
+
+  /* Shape */
+  --uni-radius: 0.75rem;
+  --uni-shadow: 0 0.5rem 1.5rem rgb(32 48 64 / 10%);
+  --uni-content-width: 70rem;
+}
+
+/*
+ * Before the script arrives, elements are "not defined". Reserving their space
+ * stops the page jumping when the components appear.
+ */
+uni-header:not(:defined), uni-nav:not(:defined), course-card:not(:defined), uni-alert:not(:defined) { display: block; }
+uni-modal:not(:defined) { display: none; }
+
+@media (scripting: enabled) {
+  uni-header:not(:defined) { min-height: 7rem; visibility: hidden; }
+  uni-nav:not(:defined) { height: 3.25rem; visibility: hidden; }
+  course-card:not(:defined) { min-height: 13.5rem; visibility: hidden; }
+  uni-alert:not(:defined) { min-height: 5.375rem; visibility: hidden; }
+
+  @media (max-width: 40rem) {
+    uni-header:not(:defined) { min-height: 5.125rem; }
+    uni-nav[collapsible]:not([open]):not(:defined) { display: none; }
+  }
+}

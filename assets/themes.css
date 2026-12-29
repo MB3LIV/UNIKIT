@@ -1,0 +1,19 @@
+/*
+ * Two department themes. Each one only overrides design tokens: no component
+ * code changes. Put the class on <body> or on any container.
+ */
+.theme-engineering {
+  --uni-color-primary: #0b5fff;
+  --uni-color-text: #172639;
+  --uni-color-focus: #b35c00;
+  --uni-font-family: Arial, Helvetica, sans-serif;
+  --uni-radius: 0.375rem;
+}
+
+.theme-arts {
+  --uni-color-primary: #8a1c4b;
+  --uni-color-text: #33232b;
+  --uni-color-focus: #33232b;
+  --uni-font-family: Georgia, "Noto Serif", "Times New Roman", serif;
+  --uni-radius: 0.5rem;
+}

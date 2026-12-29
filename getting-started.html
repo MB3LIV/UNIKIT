@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started | UniKit</title>
+  <meta name="description" content="Add UniKit to any HTML page in three steps: link the tokens, load the script and write a component tag.">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/file-check.js"></script>
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="components.html">Components</a>
+        <a href="getting-started.html" aria-current="page">Getting started</a>
+        <a href="theming.html">Theming</a>
+        <a href="theming.html#demos">Demos</a>
+        <a class="button small" href="getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page academic">
+      <div class="page-hero narrow">
+        <p class="eyebrow">Quick start</p>
+        <h1>Add UniKit in three small steps</h1>
+        <p>No installation, build command or framework required. If you can edit HTML, you can use UniKit.</p>
+      </div>
+      <div class="panel narrow">
+        <ol class="steps">
+          <li>
+            <h2>Link the design tokens</h2>
+            <p>Add the stylesheet inside your page’s &lt;head&gt;.</p>
+            <div class="code">
+              <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+              <pre tabindex="0" role="region" aria-label="Stylesheet tag"><code>&lt;link rel="stylesheet" href="tokens.css"&gt;</code></pre>
+            </div>
+          </li>
+          <li>
+            <h2>Load UniKit</h2>
+            <p>Add the module script before the closing body tag.</p>
+            <div class="code">
+              <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+              <pre tabindex="0" role="region" aria-label="Script tag"><code>&lt;script type="module" src="unikit.js"&gt;&lt;/script&gt;</code></pre>
+            </div>
+          </li>
+          <li>
+            <h2>Write a component tag</h2>
+            <p>Use UniKit alongside the HTML you already know.</p>
+            <div class="code">
+              <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+              <pre tabindex="0" role="region" aria-label="Component tag"><code>&lt;course-card code="SEN 313" title="Internet Programming"
+  credits="3"&gt;&lt;/course-card&gt;</code></pre>
+            </div>
+          </li>
+        </ol>
+        <uni-alert type="warning" heading="Use a web server">Serve the page over HTTP or HTTPS. Module scripts do not load from <code>file://</code>. Keep the <code>src</code> folder beside <code>unikit.js</code>.</uni-alert>
+        <div class="callout">
+          <div>
+            <p class="eyebrow">You’re ready</p>
+            <p>Choose your first component</p>
+          </div>
+          <a class="button" href="components.html">Browse components <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="getting-started.html">Getting started</a></li>
+            <li><a href="theming.html">Theming</a></li>
+            <li><a href="style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="demos/engineering.html">Engineering demo</a></li>
+            <li><a href="demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>

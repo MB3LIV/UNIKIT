@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>data-table | UniKit</title>
+  <meta name="description" content="How to use the UniKit data-table component: live example, attributes, events and keyboard support.">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/file-check.js"></script>
+  <script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="../components.html" aria-current="true">Components</a>
+        <a href="../getting-started.html">Getting started</a>
+        <a href="../theming.html">Theming</a>
+        <a href="../theming.html#demos">Demos</a>
+        <a class="button small" href="../getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page academic">
+      <div class="page-hero">
+        <p class="eyebrow">Component</p>
+        <h1><code>&lt;data-table&gt;</code></h1>
+        <p>Readable tabular data with optional, keyboard-friendly column sorting.</p>
+      </div>
+      <div class="panel reference">
+        <p class="breadcrumb"><a href="../components.html">Components</a> / data-table</p>
+        <section aria-labelledby="live">
+          <h2 id="live">Live example</h2>
+          <div class="example" id="example" data-stay>
+            <data-table sortable caption="Second semester courses">
+              <table>
+                <tr><th>Course</th><th>Title</th><th>Credits</th></tr>
+                <tr><td>SEN 313</td><td>Internet Programming</td><td>3</td></tr>
+                <tr><td>SEN 316</td><td>Software Testing</td><td>2</td></tr>
+                <tr><td>SEN 301</td><td>Software Modelling</td><td>3</td></tr>
+              </table>
+            </data-table>
+          </div>
+          <output class="event-log" for="example" data-events="table-sort table-error">Use the example to see its events here.</output>
+        </section>
+        <section aria-labelledby="usage">
+          <h2 id="usage">Usage</h2>
+          <p>Set the <code>data</code> property from JavaScript for data that changes. Numbers sort by value, so 10 comes after 9.</p>
+          <div class="code">
+            <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+            <pre tabindex="0" role="region" aria-label="Usage code"><code>&lt;data-table sortable caption="Second semester courses"&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Credits&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;SEN 313&lt;/td&gt;&lt;td&gt;Internet Programming&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;SEN 316&lt;/td&gt;&lt;td&gt;Software Testing&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;SEN 301&lt;/td&gt;&lt;td&gt;Software Modelling&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/data-table&gt;</code></pre>
+          </div>
+        </section>
+        <section aria-labelledby="attributes">
+          <h2 id="attributes">Attributes</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Attributes table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>sortable</code></td><td>boolean</td><td>Turns the column headings into sort buttons.</td></tr>
+                <tr><td><code>caption</code></td><td>text</td><td>Title shown above the table.</td></tr>
+                <tr><td><code>src</code></td><td>URL</td><td>JSON file shaped as <code>{ "columns": [], "rows": [] }</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="content">
+          <h2 id="content">Content</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Content table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Slot</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>table child</code></td><td>A plain <code>&lt;table&gt;</code>. Its first row becomes the headings. Cell text is used; markup inside cells is not.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="events">
+          <h2 id="events">Events</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Events table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When it fires</th></tr></thead>
+              <tbody>
+                <tr><td><code>table-sort</code></td><td><code>{ column, index, direction }</code></td><td>A column is sorted.</td></tr>
+                <tr><td><code>table-error</code></td><td><code>{ message }</code></td><td>The <code>src</code> file cannot be loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="keyboard">
+          <h2 id="keyboard">Keyboard</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Keyboard table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+              <tbody>
+                <tr><td>Tab</td><td>Moves through the sortable headings.</td></tr>
+                <tr><td>Enter / Space</td><td>Sorts the column. Press again to reverse.</td></tr>
+                <tr><td>← →</td><td>Scrolls the table when it is wider than the screen.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <nav class="pager" aria-label="Components">
+          <a class="arrow-link" href="uni-alert.html"><span aria-hidden="true">←</span> uni-alert</a>
+          <a class="arrow-link" href="uni-tabs.html">uni-tabs <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="../components.html">Components</a></li>
+            <li><a href="../getting-started.html">Getting started</a></li>
+            <li><a href="../theming.html">Theming</a></li>
+            <li><a href="../style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="../demos/engineering.html">Engineering demo</a></li>
+            <li><a href="../demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>

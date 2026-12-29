@@ -1,0 +1,43 @@
+{
+  "columns": ["Code", "Title", "Credits", "Department", "Semester"],
+  "rows": [
+    ["ENG 307", "Modern African Poetry", 3, "English", "First"],
+    ["ENG 315", "Literary Theory", 2, "English", "First"],
+    ["ENG 321", "Creative Writing", 2, "English", "Second"],
+    ["HIS 303", "West African History", 3, "History", "First"],
+    ["HIS 311", "Oral History Methods", 2, "History", "Second"],
+    ["ENG 325", "Drama in Performance", 3, "English", "Second"]
+  ],
+  "details": {
+    "ENG 307": {
+      "overview": "Close reading of twentieth-century and contemporary poets from across the continent.",
+      "schedule": "First semester: 3 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "ENG 315": {
+      "overview": "The main ways critics have read texts, from formalism to postcolonial theory.",
+      "schedule": "First semester: 2 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "ENG 321": {
+      "overview": "Weekly workshops in fiction and poetry, ending with a personal portfolio.",
+      "schedule": "Second semester: 2 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "HIS 303": {
+      "overview": "Kingdoms, trade and change in West Africa from 1500 to 1900.",
+      "schedule": "First semester: 3 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "HIS 311": {
+      "overview": "How to plan, record and preserve interviews.",
+      "schedule": "Second semester: 2 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    },
+    "ENG 325": {
+      "overview": "Nigerian and world drama, studied on the page and on the stage.",
+      "schedule": "Second semester: 3 lecture hours a week, plus one practical or tutorial.",
+      "assessment": "Continuous assessment 40%, final examination 60%."
+    }
+  }
+}

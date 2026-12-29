@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>course-card | UniKit</title>
+  <meta name="description" content="How to use the UniKit course-card component: live example, attributes, events and keyboard support.">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/file-check.js"></script>
+  <script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="../components.html" aria-current="true">Components</a>
+        <a href="../getting-started.html">Getting started</a>
+        <a href="../theming.html">Theming</a>
+        <a href="../theming.html#demos">Demos</a>
+        <a class="button small" href="../getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page academic">
+      <div class="page-hero">
+        <p class="eyebrow">Component</p>
+        <h1><code>&lt;course-card&gt;</code></h1>
+        <p>A friendly, scannable course summary with one generous click target.</p>
+      </div>
+      <div class="panel reference">
+        <p class="breadcrumb"><a href="../components.html">Components</a> / course-card</p>
+        <section aria-labelledby="live">
+          <h2 id="live">Live example</h2>
+          <div class="example tinted" id="example" data-stay>
+            <div class="cards">
+              <course-card code="SEN 313" title="Internet Programming" credits="3" href="#live"></course-card>
+              <course-card variant="button" department="Computing" code="SEN 316" title="Software Testing" credits="2"></course-card>
+            </div>
+          </div>
+          <output class="event-log" for="example" data-events="course-select">Use the example to see its events here.</output>
+        </section>
+        <section aria-labelledby="usage">
+          <h2 id="usage">Usage</h2>
+          <p>The whole card is clickable, but screen readers meet one clearly named link.</p>
+          <div class="code">
+            <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+            <pre tabindex="0" role="region" aria-label="Usage code"><code>&lt;course-card code="SEN 313" title="Internet Programming"
+  credits="3" href="courses/sen313.html"&gt;&lt;/course-card&gt;
+
+&lt;course-card variant="button" department="Computing"
+  code="SEN 316" title="Software Testing" credits="2"&gt;&lt;/course-card&gt;</code></pre>
+          </div>
+        </section>
+        <section aria-labelledby="attributes">
+          <h2 id="attributes">Attributes</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Attributes table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>code</code></td><td>text</td><td>Course code.</td></tr>
+                <tr><td><code>title</code></td><td>text</td><td>Course title.</td></tr>
+                <tr><td><code>credits</code></td><td>number</td><td>Credit units. “credit” or “credits” is added for you.</td></tr>
+                <tr><td><code>department</code></td><td>text</td><td>Replaces the code in the small heading. The code moves beside the credits.</td></tr>
+                <tr><td><code>href</code></td><td>URL</td><td>Page to open. Without it, the card acts as a button.</td></tr>
+                <tr><td><code>action</code></td><td>text</td><td>Link text. Default: View course.</td></tr>
+                <tr><td><code>heading-level</code></td><td>2 to 6</td><td>Heading level announced by screen readers. Default: 3.</td></tr>
+                <tr><td><code>variant</code></td><td><code>link</code>, <code>button</code></td><td>Text link or solid button.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="content">
+          <h2 id="content">Content</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Content table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Slot</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>default</code></td><td>Optional extra text.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="events">
+          <h2 id="events">Events</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Events table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When it fires</th></tr></thead>
+              <tbody>
+                <tr><td><code>course-select</code></td><td><code>{ code, title, credits, href }</code></td><td>The card is chosen. Call <code>preventDefault()</code> to handle it yourself.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="keyboard">
+          <h2 id="keyboard">Keyboard</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Keyboard table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+              <tbody>
+                <tr><td>Tab</td><td>Moves to the card. It is a single stop.</td></tr>
+                <tr><td>Enter</td><td>Opens the course.</td></tr>
+                <tr><td>Space</td><td>Also works when there is no <code>href</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <nav class="pager" aria-label="Components">
+          <a class="arrow-link" href="uni-nav.html"><span aria-hidden="true">←</span> uni-nav</a>
+          <a class="arrow-link" href="uni-alert.html">uni-alert <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="../components.html">Components</a></li>
+            <li><a href="../getting-started.html">Getting started</a></li>
+            <li><a href="../theming.html">Theming</a></li>
+            <li><a href="../style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="../demos/engineering.html">Engineering demo</a></li>
+            <li><a href="../demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>

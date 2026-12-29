@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide | UniKit</title>
+  <meta name="description" content="Colours, typography, spacing and interface styles used across UniKit.">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/file-check.js"></script>
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="components.html">Components</a>
+        <a href="getting-started.html">Getting started</a>
+        <a href="theming.html">Theming</a>
+        <a href="theming.html#demos">Demos</a>
+        <a class="button small" href="getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page campus">
+      <div class="page-hero">
+        <p class="eyebrow">Foundations</p>
+        <h1>UniKit style guide</h1>
+        <p>A warm, clear and accessible foundation for every page and component.</p>
+      </div>
+      <div class="panel guide">
+        <section aria-labelledby="colour">
+          <h2 id="colour">Colour</h2>
+          <ul class="swatches">
+            <li style="--swatch: #0F6B63"><div><b>Deep teal</b><code>#0F6B63</code></div></li>
+            <li style="--swatch: #FBF7F0"><div><b>Cream</b><code>#FBF7F0</code></div></li>
+            <li style="--swatch: #203040"><div><b>Ink</b><code>#203040</code></div></li>
+            <li style="--swatch: #5A6675"><div><b>Muted</b><code>#5A6675</code></div></li>
+            <li style="--swatch: #B35C00"><div><b>Copper</b><code>#B35C00</code></div></li>
+            <li style="--swatch: #FFFFFF"><div><b>White</b><code>#FFFFFF</code></div></li>
+          </ul>
+        </section>
+        <section aria-labelledby="typography">
+          <h2 id="typography">Typography</h2>
+          <div class="specimen"><small>Display · DM Sans</small><p class="display">Clear ideas, beautifully presented.</p></div>
+          <div class="specimen"><small>Body · DM Sans Regular</small><p class="body">Useful interfaces begin with language people can understand. Our typography is generous, calm and easy to scan.</p></div>
+          <div class="specimen"><small>Code · Monospace</small><code>&lt;course-card credits="3"&gt;</code></div>
+        </section>
+        <section aria-labelledby="spacing">
+          <h2 id="spacing">Spacing &amp; radius</h2>
+          <ul class="scale">
+            <li style="--size: 4px">4px</li>
+            <li style="--size: 8px">8px</li>
+            <li style="--size: 16px">16px</li>
+            <li style="--size: 24px">24px</li>
+            <li style="--size: 32px">32px</li>
+          </ul>
+          <ul class="radii">
+            <li style="border-radius: 8px">8px radius</li>
+            <li style="border-radius: 12px">12px radius</li>
+            <li style="border-radius: 16px">16px radius</li>
+          </ul>
+        </section>
+        <section aria-labelledby="styles">
+          <h2 id="styles">Interface styles</h2>
+          <div class="tiles">
+            <div class="tile">
+              <h3>Buttons</h3>
+              <div class="button-row">
+                <button type="button" class="button">Default</button>
+                <button type="button" class="button is-hover">Hover</button>
+                <button type="button" class="button" disabled>Disabled</button>
+              </div>
+            </div>
+            <div class="tile">
+              <h3>Cards</h3>
+              <course-card code="SEN 313" title="Internet Programming" credits="3" href="components/course-card.html"></course-card>
+            </div>
+            <div class="tile">
+              <h3>Alerts</h3>
+              <uni-alert type="warning" heading="Review needed">Check your details.</uni-alert>
+              <uni-alert type="success" heading="All done">Your changes are saved.</uni-alert>
+            </div>
+            <div class="tile">
+              <h3>Form fields</h3>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" placeholder="student@bowen.edu.ng" autocomplete="off">
+              </div>
+              <div class="field invalid">
+                <label for="course-code">Course code</label>
+                <input type="text" id="course-code" value="XYZ" aria-invalid="true" aria-describedby="course-code-error">
+                <p class="field-error" id="course-code-error">Enter a valid course code.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="components.html">Components</a></li>
+            <li><a href="getting-started.html">Getting started</a></li>
+            <li><a href="theming.html">Theming</a></li>
+            <li><a href="style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="demos/engineering.html">Engineering demo</a></li>
+            <li><a href="demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>

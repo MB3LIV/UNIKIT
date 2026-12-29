@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uni-alert | UniKit</title>
+  <meta name="description" content="How to use the UniKit uni-alert component: live example, attributes, events and keyboard support.">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/file-check.js"></script>
+  <script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+      <button type="button" class="button outline small menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="../components.html" aria-current="true">Components</a>
+        <a href="../getting-started.html">Getting started</a>
+        <a href="../theming.html">Theming</a>
+        <a href="../theming.html#demos">Demos</a>
+        <a class="button small" href="../getting-started.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page academic">
+      <div class="page-hero">
+        <p class="eyebrow">Component</p>
+        <h1><code>&lt;uni-alert&gt;</code></h1>
+        <p>Important contextual messages that use icons and words—not colour alone.</p>
+      </div>
+      <div class="panel reference">
+        <p class="breadcrumb"><a href="../components.html">Components</a> / uni-alert</p>
+        <section aria-labelledby="live">
+          <h2 id="live">Live example</h2>
+          <div class="example" id="example" data-stay>
+            <uni-alert type="info" heading="Applications close Friday">Submit your form before 5 pm.</uni-alert>
+            <uni-alert type="success" heading="All done">Your changes are saved.</uni-alert>
+            <uni-alert type="warning" heading="Review needed">Check your details.</uni-alert>
+            <uni-alert type="error" heading="Not saved" dismissible>Check your connection and try again.</uni-alert>
+          </div>
+          <output class="event-log" for="example" data-events="alert-dismiss">Use the example to see its events here.</output>
+        </section>
+        <section aria-labelledby="usage">
+          <h2 id="usage">Usage</h2>
+          <p>Errors use <code>role="alert"</code> and interrupt. Every other type uses <code>role="status"</code> and waits its turn.</p>
+          <div class="code">
+            <button type="button" class="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span aria-live="polite">Copy</span></button>
+            <pre tabindex="0" role="region" aria-label="Usage code"><code>&lt;uni-alert type="info" heading="Applications close Friday"&gt;Submit your form before 5 pm.&lt;/uni-alert&gt;
+&lt;uni-alert type="success" heading="All done"&gt;Your changes are saved.&lt;/uni-alert&gt;
+&lt;uni-alert type="warning" heading="Review needed"&gt;Check your details.&lt;/uni-alert&gt;
+&lt;uni-alert type="error" heading="Not saved" dismissible&gt;Check your connection and try again.&lt;/uni-alert&gt;</code></pre>
+          </div>
+        </section>
+        <section aria-labelledby="attributes">
+          <h2 id="attributes">Attributes</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Attributes table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>type</code></td><td><code>info</code>, <code>success</code>, <code>warning</code>, <code>error</code></td><td>Sets the icon, colours and spoken label. Default: info.</td></tr>
+                <tr><td><code>heading</code></td><td>text</td><td>Bold first line.</td></tr>
+                <tr><td><code>dismissible</code></td><td>boolean</td><td>Adds a close button.</td></tr>
+                <tr><td><code>variant</code></td><td><code>soft</code>, <code>bar</code></td><td>Tinted box, or a white box with a coloured edge.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="content">
+          <h2 id="content">Content</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Content table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Slot</th><th scope="col">Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>default</code></td><td>The message.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="events">
+          <h2 id="events">Events</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Events table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When it fires</th></tr></thead>
+              <tbody>
+                <tr><td><code>alert-dismiss</code></td><td><code>{ type }</code></td><td>The close button is pressed. Call <code>preventDefault()</code> to keep the alert.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="keyboard">
+          <h2 id="keyboard">Keyboard</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Keyboard table">
+            <table class="doc-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+              <tbody>
+                <tr><td>Tab</td><td>Moves to the close button, if there is one.</td></tr>
+                <tr><td>Enter / Space</td><td>Dismisses the alert.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <nav class="pager" aria-label="Components">
+          <a class="arrow-link" href="course-card.html"><span aria-hidden="true">←</span> course-card</a>
+          <a class="arrow-link" href="data-table.html">data-table <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>UniKit</a>
+          <p>Small components. Better university websites.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="../components.html">Components</a></li>
+            <li><a href="../getting-started.html">Getting started</a></li>
+            <li><a href="../theming.html">Theming</a></li>
+            <li><a href="../style-guide.html">Style guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Examples</h2>
+          <ul>
+            <li><a href="../demos/engineering.html">Engineering demo</a></li>
+            <li><a href="../demos/arts.html">Arts demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li>Bowen University</li>
+            <li>SEN 313 · Project 13</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">Designed for departments, staff and students.</p>
+    </div>
+  </footer>
+</body>
+</html>
